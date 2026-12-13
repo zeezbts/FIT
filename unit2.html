@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computer Fundamentals & Programming: Unit II In-Depth</title>
+<title>Fundamentals of IT: Unit II (Basic Computer Organization - I/O Devices) In-Depth</title>
 <style>
 :root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
 @media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
@@ -56,263 +56,223 @@ th{background:var(--g);color:#fff}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Topics">Topics</button><b>Computer Fundamentals &amp; Programming &mdash; Unit II</b></header>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Fundamentals of IT &mdash; Unit II (Basic Computer Organization)</b></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <script>
 const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
-const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages &amp; Benefits</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Drawbacks</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Explorer')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
 const T=[];
 const add=(u,t,h)=>T.push({u,t,h});
 
-/* TOPIC 1: DATA TYPES, I/O, ARITHMETIC OPERATORS & HIERARCHY OF OPERATIONS */
-add('Unit II','1. Data Types, Input/Output, Arithmetic Operators & Hierarchy of Operations',
-'<h2>1. Fundamental Data Types &amp; Input-Processing-Output (IPO)</h2>' +
-'<p>A <b>Data Type</b> defines the kind of values a variable can hold, how much memory (bytes) it occupies, and which operations can be performed on it:</p>' +
-'<div class="tw"><table>' +
-'<tr><th>Data Type</th><th>Typical Size</th><th>Value Range / Representation</th><th>Examples</th></tr>' +
-'<tr><td><b>Integer (<code>int</code>)</b></td><td>2 or 4 bytes</td><td>Whole numbers without fractional parts (positive, negative, zero)</td><td><code>-42, 0, 1024</code></td></tr>' +
-'<tr><td><b>Floating-Point (<code>float / double</code>)</b></td><td>4 or 8 bytes</td><td>Real numbers with decimal points or scientific notation</td><td><code>3.14159, -0.005, 2.5e4</code></td></tr>' +
-'<tr><td><b>Character (<code>char</code>)</b></td><td>1 byte (ASCII) / 2 bytes (Unicode)</td><td>A single letter, digit, or punctuation symbol enclosed in single quotes</td><td><code>\'A\', \'7\', \'$\'</code></td></tr>' +
-'<tr><td><b>String (<code>string</code>)</b></td><td>Variable (1 byte/char + null)</td><td>A sequence of zero or more characters enclosed in double quotes</td><td><code>"Chennai", "CS101"</code></td></tr>' +
-'<tr><td><b>Boolean (<code>bool</code>)</b></td><td>1 bit / 1 byte</td><td>Logical truth values only</td><td><code>True (1), False (0)</code></td></tr>' +
-'</table></div>' +
-
-'<h2>2. Arithmetic Operators &amp; Hierarchy of Operations (Precedence)</h2>' +
-'<p>When an arithmetic expression contains multiple operators, the computer evaluates them strictly according to <b>Operator Precedence (Hierarchy)</b> and <b>Associativity</b> (Left-to-Right for equal-priority operators):</p>' +
+/* TOPIC 1: ROLE OF I/O DEVICES, KEYBOARD, TERMINALS & POINTING DEVICES */
+add('Unit II','1. Role of I/O Devices, Keyboards, Terminals & Pointing Devices',
+'<h2>1. Role of Input/Output (I/O) Devices in a Computer System</h2>' +
+'<p><b>Input/Output (I/O) Devices</b> (also called <b>Peripherals</b>) act as the vital communication bridge between human users (or external environments) and the CPU/Memory. Because the CPU processes only high-speed binary electrical signals (<code>0</code>s and <code>1</code>s), I/O controllers perform two critical translations:</p>' +
+'<ul>' +
+'<li><b>Input Translation &amp; Speed Buffering:</b> Converts human keystrokes, movements, images, or voice waves into binary ASCII/Unicode/digital signals while buffering slow human speeds for the GHz CPU.</li>' +
+'<li><b>Output Translation:</b> Decodes processed binary results from RAM into human-perceivable visual displays, printed text, drawings, or sound waves.</li>' +
+'</ul>' +
 
 '<figure class="diag">' +
 '<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="20" width="165" height="165" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
-'<text x="100" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">Priority 1 (Highest)</text>' +
-'<text x="100" y="80" text-anchor="middle" font-size="22" font-family="Consolas,monospace" font-weight="bold" fill="#111">( )</text>' +
-'<text x="100" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Parentheses</text>' +
-'<text x="100" y="132" text-anchor="middle" font-size="9.5" fill="#444">Innermost brackets</text>' +
-'<text x="100" y="148" text-anchor="middle" font-size="9.5" fill="#444">evaluated first</text>' +
-'<rect x="198" y="20" width="165" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="280" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">Priority 2</text>' +
-'<text x="280" y="80" text-anchor="middle" font-size="20" font-family="Consolas,monospace" font-weight="bold" fill="#111">^  or  **</text>' +
-'<text x="280" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Exponentiation</text>' +
-'<text x="280" y="132" text-anchor="middle" font-size="9.5" fill="#444">Power / Raising to</text>' +
-'<text x="280" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Right-to-Left)</text>' +
-'<rect x="378" y="20" width="175" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="465" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Priority 3</text>' +
-'<text x="465" y="80" text-anchor="middle" font-size="20" font-family="Consolas,monospace" font-weight="bold" fill="#111">*   /   %</text>' +
-'<text x="465" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Mul, Div &amp; Modulo</text>' +
-'<text x="465" y="132" text-anchor="middle" font-size="9.5" fill="#444">% gives remainder</text>' +
-'<text x="465" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Left-to-Right)</text>' +
-'<rect x="568" y="20" width="165" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="650" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Priority 4 (Lowest)</text>' +
-'<text x="650" y="80" text-anchor="middle" font-size="22" font-family="Consolas,monospace" font-weight="bold" fill="#111">+    &minus;</text>' +
-'<text x="650" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">Add &amp; Subtract</text>' +
-'<text x="650" y="132" text-anchor="middle" font-size="9.5" fill="#444">Evaluated last</text>' +
-'<text x="650" y="148" text-anchor="middle" font-size="9.5" fill="#444">(Left-to-Right)</text>' +
+'<rect x="16" y="20" width="215" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="123" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Human / Real-World Input</text>' +
+'<text x="123" y="70" text-anchor="middle" font-size="10" fill="#222">&bull; Keyboards &amp; Terminals</text>' +
+'<text x="123" y="88" text-anchor="middle" font-size="10" fill="#222">&bull; Mouse, Trackball, Joystick</text>' +
+'<text x="123" y="106" text-anchor="middle" font-size="10" fill="#222">&bull; Scanners (OCR, OMR, MICR)</text>' +
+'<text x="123" y="124" text-anchor="middle" font-size="10" fill="#222">&bull; Voice, Vision &amp; Touch Screen</text>' +
+'<text x="123" y="162" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Converts Physical &rarr; Binary</text>' +
+'<line x1="231" y1="102" x2="276" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="276,97 286,102 276,107" fill="#2f8d46"/>' +
+'<rect x="286" y="34" width="178" height="136" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="375" y="64" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">I/O Interface &amp; CPU</text>' +
+'<text x="375" y="88" text-anchor="middle" font-size="10" fill="#222">Device Controllers,</text>' +
+'<text x="375" y="104" text-anchor="middle" font-size="10" fill="#222">Drivers, Interrupts &amp;</text>' +
+'<text x="375" y="120" text-anchor="middle" font-size="10" fill="#222">DMA Data Buffers</text>' +
+'<text x="375" y="150" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">01001000 01101001</text>' +
+'<line x1="464" y1="102" x2="509" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="509,97 519,102 509,107" fill="#2f8d46"/>' +
+'<rect x="519" y="20" width="215" height="165" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="626" y="44" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Human-Readable Output</text>' +
+'<text x="626" y="70" text-anchor="middle" font-size="10" fill="#222">&bull; Monitors (LCD, LED, OLED)</text>' +
+'<text x="626" y="88" text-anchor="middle" font-size="10" fill="#222">&bull; Impact &amp; Non-Impact Printers</text>' +
+'<text x="626" y="106" text-anchor="middle" font-size="10" fill="#222">&bull; Drum &amp; Flatbed Plotters</text>' +
+'<text x="626" y="124" text-anchor="middle" font-size="10" fill="#222">&bull; Sound Cards &amp; Speakers</text>' +
+'<text x="626" y="162" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Converts Binary &rarr; Physical</text>' +
 '</svg>' +
-'<figcaption>Figure 2.1: Arithmetic Operator Precedence Hierarchy (PEMDAS / BEDMAS) from Highest Priority to Lowest Priority.</figcaption>' +
+'<figcaption>Figure 2.1: Bidirectional Signal &amp; Speed Translation Role of I/O Peripherals and Device Controllers.</figcaption>' +
 '</figure>' +
 
-'<h2>3. Worked Precedence Step-by-Step Trace &amp; Interactive Evaluator</h2>' +
-c('Evaluate:  X = 10 + (6 * 3 - 4) / 2 ^ 2 + 17 % 5\n\n' +
-  '  Step 1 (Parentheses * first) : 6 * 3 = 18        => 10 + (18 - 4) / 2 ^ 2 + 17 % 5\n' +
-  '  Step 2 (Parentheses - next)  : 18 - 4 = 14       => 10 + 14 / 2 ^ 2 + 17 % 5\n' +
-  '  Step 3 (Exponentiation ^)    : 2 ^ 2 = 4         => 10 + 14 / 4 + 17 % 5\n' +
-  '  Step 4 (Division / Left->Rt) : 14 / 4 = 3.5      => 10 + 3.5 + 17 % 5\n' +
-  '  Step 5 (Modulo % remainder)  : 17 % 5 = 2        => 10 + 3.5 + 2\n' +
-  '  Step 6 (Addition + Left->Rt) : 13.5 + 2 = 15.5   => Final Result X = 15.5',
-  '<div>' +
-  'Expression (use <code>**</code> for power): <input id="op_exp" type="text" value="10 + (6 * 3 - 4) / 2 ** 2 + 17 % 5" style="width:290px;padding:4px;font-family:Consolas,monospace;border:1px solid #999;border-radius:4px"> ' +
-  '<button type="button" onclick="try{var v=Function(\'return (\'+document.getElementById(\'op_exp\').value+\')\')();document.getElementById(\'op_res\').innerHTML=\'Evaluated Value = <b style=color:#1f6b33>\'+v+\'</b>\';}catch(err){document.getElementById(\'op_res\').innerHTML=\'<b style=color:#c0392b>Invalid arithmetic expression</b>\';}" style="background:#2f8d46;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Evaluate</button>' +
-  '<div id="op_res" style="margin-top:8px;font-family:Consolas,monospace;font-size:.9rem">Evaluated Value = <b style="color:#1f6b33">15.5</b></div>' +
-  '</div>',
-  'Operator Precedence Trace & Live Arithmetic Evaluator') +
+'<h2>2. Keyboards &amp; Computer Terminals</h2>' +
+'<ul>' +
+'<li><b>Keyboard (Standard 104-Key QWERTY):</b> Primary text/command input device using key-matrix switches that generate unique scan codes converted to ASCII/Unicode. Divided into: <b>Alphanumeric Keys</b> (A–Z, 0–9), <b>Function Keys</b> (<code>F1–F12</code>), <b>Modifier Keys</b> (<code>Shift, Ctrl, Alt, Win</code>), <b>Navigation Keys</b> (Arrows, <code>Home, End, PgUp, PgDn</code>), and <b>Numeric Keypad</b>.</li>' +
+'<li><b>Terminals &amp; Its Three Types:</b> A terminal combines a keyboard and display screen to communicate with a central host/mainframe computer:' +
+'<ul>' +
+'<li><b>1. Dumb Terminal:</b> Contains <i>only</i> a keyboard, screen, and communication port—zero local CPU or RAM; relies 100% on the host mainframe for all processing (e.g., legacy airline/railway reservation counters).</li>' +
+'<li><b>2. Smart Terminal:</b> Contains a built-in microprocessor and limited memory capable of local editing, screen formatting, and error checking before transmitting data to the host, though it cannot run standalone programs.</li>' +
+'<li><b>3. Intelligent Terminal:</b> A full-fledged programmable microcomputer (PC/workstation) with its own CPU, RAM, OS, and local disk storage that can process jobs offline or connect to a mainframe network.</li>' +
+'</ul>' +
+'</li>' +
+'</ul>' +
+
+'<h2>3. Pointing Devices (GUI Navigation)</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Pointing Device</th><th>Working Mechanism</th><th>Best Application</th></tr>' +
+'<tr><td><b>Mouse (Optical / Laser / Mechanical)</b></td><td>Tracks 2-D surface motion via an LED/Laser sensor &amp; CMOS camera (or rolling ball) to move the screen cursor with Left, Right, and Scroll buttons.</td><td>Universal desktop GUI navigation, selection, drag-and-drop.</td></tr>' +
+'<tr><td><b>Trackball</b></td><td>An upside-down stationary mouse where the user rotates an exposed ball with fingers/thumb—requires zero desk movement.</td><td>CAD workstations, air-traffic consoles, cramped desks.</td></tr>' +
+'<tr><td><b>Touchpad (Trackpad)</b></td><td>Capacitive touch-sensitive flat pad built into laptops sensing finger position and multi-touch gestures (pinch, swipe).</td><td>Laptops and portable notebooks.</td></tr>' +
+'<tr><td><b>Joystick &amp; Gamepad</b></td><td>Pivoting vertical stick transmitting X/Y tilt angles and trigger fire-button signals to the CPU.</td><td>Flight simulators, video games, robotic arm control.</td></tr>' +
+'<tr><td><b>Light Pen &amp; Stylus (Digitizer Tablet)</b></td><td><b>Light Pen</b> detects CRT screen raster light; <b>Stylus</b> uses electromagnetic pressure sensitivity on a graphics tablet.</td><td>Digital illustration, freehand sketching, signature capture.</td></tr>' +
+'</table></div>' +
 
 pc(
-  ['<b>Strict type safety prevents corrupted calculations:</b> Separating integer arithmetic from floating-point and string data catches mismatched operations early.',
-   '<b>Unambiguous expression evaluation:</b> Universal operator precedence guarantees identical math results across compilers.'],
-  ['<b>Integer division truncation trap:</b> In languages like C/C++/Java, <code>5 / 2</code> evaluates to integer <code>2</code> instead of <code>2.5</code> unless at least one operand is float (<code>5.0 / 2</code>).',
-   '<b>Modulo (<code>%</code>) restriction:</b> Standard remainder operator <code>%</code> works only on integer operands, not floating-point numbers.']
+  ['<b>Intuitive human-computer interaction:</b> Pointing devices make modern Graphical User Interfaces (GUIs) accessible without memorizing text commands.',
+   '<b>Centralized control with Terminals:</b> Dumb/Smart terminals secure sensitive banking and railway data on a central mainframe.'],
+  ['<b>Repetitive Strain Injury (RSI):</b> Prolonged mouse and keyboard use without ergonomic support causes wrist/carpal-tunnel fatigue.',
+   '<b>Host-dependency of Dumb Terminals:</b> If the central mainframe or network link goes down, all connected dumb terminals halt immediately.']
 )
 );
 
-/* TOPIC 2: PROGRAM DEVELOPMENT CYCLE (PDC) & MODULAR PROGRAMMING */
-add('Unit II','2. Program Development Cycle (PDC) & Modular Programming',
-'<h2>1. Six Phases of the Program Development Cycle (PDC)</h2>' +
-'<p>Professional software is never written by jumping straight to keyboard coding. The <b>Program Development Cycle (PDC)</b> is a disciplined six-stage engineering workflow that transforms a real-world problem into a verified, maintainable software application:</p>' +
+/* TOPIC 2: SCANNERS, VOICE RECOGNITION, VISION INPUT & TOUCH SCREENS */
+add('Unit II','2. Scanners (OCR, OMR, MICR, Barcode), Voice, Vision & Touch Screens',
+'<h2>1. Optical &amp; Magnetic Scanners (Direct Source-Data Automation)</h2>' +
+'<p><b>Scanners</b> optically capture printed text, marks, barcodes, or photographs and convert reflected light patterns into digital images or structured codes (measured in <b>DPI — Dots Per Inch</b>):</p>' +
 
 '<figure class="diag">' +
 '<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="14" y="24" width="110" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="69" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. Problem</text>' +
-'<text x="69" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Analysis</text>' +
-'<text x="69" y="92" text-anchor="middle" font-size="9.5" fill="#222">Define Inputs,</text>' +
-'<text x="69" y="108" text-anchor="middle" font-size="9.5" fill="#222">Outputs &amp;</text>' +
-'<text x="69" y="124" text-anchor="middle" font-size="9.5" fill="#222">Constraints</text>' +
-'<rect x="136" y="24" width="110" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="191" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">2. Program</text>' +
-'<text x="191" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Design</text>' +
-'<text x="191" y="92" text-anchor="middle" font-size="9.5" fill="#222">Algorithm,</text>' +
-'<text x="191" y="108" text-anchor="middle" font-size="9.5" fill="#222">Flowchart,</text>' +
-'<text x="191" y="124" text-anchor="middle" font-size="9.5" fill="#222">Pseudocode</text>' +
-'<rect x="258" y="24" width="110" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="313" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">3. Coding</text>' +
-'<text x="313" y="92" text-anchor="middle" font-size="9.5" fill="#222">Translate logic</text>' +
-'<text x="313" y="108" text-anchor="middle" font-size="9.5" fill="#222">into C / Python</text>' +
-'<text x="313" y="124" text-anchor="middle" font-size="9.5" fill="#222">+ Comments</text>' +
-'<rect x="380" y="24" width="110" height="165" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
-'<text x="435" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">4. Testing &amp;</text>' +
-'<text x="435" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Debugging</text>' +
-'<text x="435" y="92" text-anchor="middle" font-size="9.5" fill="#222">Fix Syntax,</text>' +
-'<text x="435" y="108" text-anchor="middle" font-size="9.5" fill="#222">Runtime &amp;</text>' +
-'<text x="435" y="124" text-anchor="middle" font-size="9.5" fill="#222">Logic Errors</text>' +
-'<rect x="502" y="24" width="110" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="557" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">5. Documen-</text>' +
-'<text x="557" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">tation</text>' +
-'<text x="557" y="92" text-anchor="middle" font-size="9.5" fill="#222">User Manual &amp;</text>' +
-'<text x="557" y="108" text-anchor="middle" font-size="9.5" fill="#222">Technical</text>' +
-'<text x="557" y="124" text-anchor="middle" font-size="9.5" fill="#222">Design Guide</text>' +
-'<rect x="624" y="24" width="112" height="165" rx="8" fill="#fff" stroke="#1f6b33" stroke-width="2"/>' +
-'<text x="680" y="48" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">6. Mainte-</text>' +
-'<text x="680" y="63" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">nance</text>' +
-'<text x="680" y="92" text-anchor="middle" font-size="9.5" fill="#222">Bug patches,</text>' +
-'<text x="680" y="108" text-anchor="middle" font-size="9.5" fill="#222">feature updates</text>' +
-'<text x="680" y="124" text-anchor="middle" font-size="9.5" fill="#222">&amp; scaling</text>' +
+'<rect x="14" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="82" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Flatbed / Hand</text>' +
+'<text x="82" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Image Scanner</text>' +
+'<text x="82" y="98" text-anchor="middle" font-size="9.5" fill="#222">CCD/CIS sensor</text>' +
+'<text x="82" y="114" text-anchor="middle" font-size="9.5" fill="#222">captures photos &amp;</text>' +
+'<text x="82" y="130" text-anchor="middle" font-size="9.5" fill="#222">docs as bitmaps</text>' +
+'<text x="82" y="165" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">PDF / JPEG Output</text>' +
+'<rect x="160" y="20" width="136" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="228" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">2. OCR</text>' +
+'<text x="228" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Optical Character</text>' +
+'<text x="228" y="98" text-anchor="middle" font-size="9.5" fill="#222">Converts scanned</text>' +
+'<text x="228" y="114" text-anchor="middle" font-size="9.5" fill="#222">printed/handwritten</text>' +
+'<text x="228" y="130" text-anchor="middle" font-size="9.5" fill="#222">text into editable</text>' +
+'<text x="228" y="165" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">ASCII / Word Text</text>' +
+'<rect x="306" y="20" width="136" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="374" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">3. OMR</text>' +
+'<text x="374" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Optical Mark</text>' +
+'<text x="374" y="98" text-anchor="middle" font-size="9.5" fill="#222">Detects dark pencil/</text>' +
+'<text x="374" y="114" text-anchor="middle" font-size="9.5" fill="#222">pen bubbles on</text>' +
+'<text x="374" y="130" text-anchor="middle" font-size="9.5" fill="#222">exam answer sheets</text>' +
+'<text x="374" y="165" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Competitive Exams</text>' +
+'<rect x="452" y="20" width="136" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="520" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c0392b">4. MICR</text>' +
+'<text x="520" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Magnetic Ink</text>' +
+'<text x="520" y="98" text-anchor="middle" font-size="9.5" fill="#222">Reads iron-oxide</text>' +
+'<text x="520" y="114" text-anchor="middle" font-size="9.5" fill="#222">magnetic font at</text>' +
+'<text x="520" y="130" text-anchor="middle" font-size="9.5" fill="#222">bottom of cheques</text>' +
+'<text x="520" y="165" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Banking Cheques</text>' +
+'<rect x="598" y="20" width="138" height="175" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="667" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">5. Barcode / QR</text>' +
+'<text x="667" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Laser / Camera</text>' +
+'<text x="667" y="98" text-anchor="middle" font-size="9.5" fill="#222">Reads varying bar</text>' +
+'<text x="667" y="114" text-anchor="middle" font-size="9.5" fill="#222">widths (UPC/EAN)</text>' +
+'<text x="667" y="130" text-anchor="middle" font-size="9.5" fill="#222">or 2-D QR codes</text>' +
+'<text x="667" y="165" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Retail POS &amp; UPI</text>' +
 '</svg>' +
-'<figcaption>Figure 2.2: Six Sequential &amp; Iterative Phases of the Program Development Cycle (PDC).</figcaption>' +
+'<figcaption>Figure 2.2: Five Major Scanner Technologies (Flatbed Image Scanner, OCR, OMR, MICR, and Barcode/QR Reader).</figcaption>' +
 '</figure>' +
 
-'<h2>2. Structured &amp; Modular Programming (Top-Down Design)</h2>' +
+'<h2>2. Voice Recognition, Vision Input Systems &amp; Touch Screens</h2>' +
 '<ul>' +
-'<li><b>Structured Programming:</b> Restricts control flow strictly to three fundamental building blocks—<b>Sequence</b> (top-to-bottom statements), <b>Selection</b> (<code>if / switch</code> branching), and <b>Iteration</b> (<code>for / while</code> loops)—eliminating unstructured <code>GOTO</code> spaghetti code.</li>' +
-'<li><b>Modular Programming:</b> Divides a large complex program into small, independent, self-contained sub-tasks called <b>Modules (Functions / Procedures)</b> using <b>Top-Down Design</b> (e.g., splitting a Payroll System into <code>readEmployee()</code>, <code>calculateTax()</code>, and <code>printPayslip()</code>).</li>' +
+'<li><b>Voice Recognition System (Speech-to-Text):</b> Uses a microphone and Analog-to-Digital Converter (ADC) paired with acoustic/language models to convert spoken words into text or commands (e.g., Siri, Google Assistant, medical dictation). Divided into <i>Speaker-Dependent</i> (trained to one user\'s voice) and <i>Speaker-Independent</i> (recognizes any speaker).</li>' +
+'<li><b>Vision Input System (Computer Vision):</b> Uses high-speed digital cameras and image-processing algorithms to recognize 3-D objects, faces, gestures, or manufacturing defects—used in autonomous vehicles, biometric facial unlock, and robotic assembly inspection.</li>' +
+'<li><b>Touch Screen:</b> A dual-purpose <b>Input + Output</b> display overlay detecting direct finger/stylus touch via <b>Capacitive</b> (senses electrical charge of human skin; supports multi-touch on smartphones) or <b>Resistive</b> (two pressure-sensitive conductive layers; works with gloved hands or any stylus on ATMs/kiosks).</li>' +
 '</ul>' +
 
 pc(
-  ['<b>Parallel team development:</b> Different programmers can write, test, and debug separate modules simultaneously.',
-   '<b>Code reusability &amp; easy maintenance:</b> A verified module (like <code>validateEmail()</code>) can be reused across multiple programs, and fixing a bug inside one module does not break unrelated modules.'],
-  ['<b>Inter-module interface overhead:</b> Passing numerous parameters between dozens of tiny modules requires careful data-coupling design and slight function-call overhead.']
+  ['<b>99.9%+ source-data accuracy &amp; speed:</b> OMR grades 10,000+ exam sheets per hour, while MICR reads smudged/stamped bank cheques with near-zero fraud.',
+   '<b>Hands-free &amp; accessible input:</b> Voice recognition and touch screens empower visually/motor-impaired users and self-service kiosks.'],
+  ['<b>Environmental sensitivity:</b> Background noise degrades voice recognition accuracy, while crumpled/faintly shaded bubbles cause OMR misreads.',
+   '<b>Touch-screen smudges &amp; lack of tactile feedback:</b> Capacitive screens fail with regular winter gloves and do not provide physical key-click feedback for rapid blind typing.']
 )
 );
 
-/* TOPIC 3: ALGORITHMS, FLOWCHARTS & PSEUDOCODE */
-add('Unit II','3. Structured Design Tools: Algorithms, Flowcharts & Pseudocode',
-'<h2>1. Algorithms: Definition &amp; Features of a Good Algorithm</h2>' +
-'<p>An <b>Algorithm</b> is a finite, step-by-step, unambiguous sequence of well-defined instructions for solving a computational problem.</p>' +
-'<ol>' +
-'<li><b>Input:</b> Accepts zero or more clearly specified inputs externally.</li>' +
-'<li><b>Output:</b> Produces at least one well-defined output result.</li>' +
-'<li><b>Definiteness (Unambiguity):</b> Every step must be crystal clear with only one exact meaning (no vague phrases like <i>"add a few numbers"</i>).</li>' +
-'<li><b>Finiteness:</b> Must terminate after a finite number of steps (never enter an infinite loop).</li>' +
-'<li><b>Effectiveness:</b> Every instruction must be basic enough to be carried out mechanically in finite time.</li>' +
-'</ol>' +
-pc(
-  ['Language-independent blueprint easy to analyze for time and space complexity before coding.',
-   'Simplifies debugging by catching logical flaws early on paper.'],
-  ['Writing step-by-step text algorithms for large systems with complex nested branches becomes verbose and hard to visualize.']
-) +
+/* TOPIC 3: OUTPUT UNITS — MONITORS & PRINTERS (IMPACT VS NON-IMPACT) */
+add('Unit II','3. Output Units: Monitors & Printers (Impact vs. Non-Impact)',
+'<h2>1. Visual Display Units (Monitors &amp; Types)</h2>' +
+'<p>A <b>Monitor (VDU — Visual Display Unit)</b> produces temporary <b>softcopy output</b> composed of tiny picture elements called <b>Pixels</b>. Display sharpness is measured by <b>Resolution</b> (e.g., Full HD <code>1920 &times; 1080</code>, 4K UHD <code>3840 &times; 2160</code>), <b>Refresh Rate (Hz)</b>, and <b>Dot Pitch</b>:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Monitor Type</th><th>Technology &amp; Characteristics</th></tr>' +
+'<tr><td><b>CRT (Cathode Ray Tube)</b></td><td>Legacy bulky glass vacuum tube firing electron beams onto a phosphor-coated screen. Heavy, high power consumption, high heat, emits radiation (now obsolete).</td></tr>' +
+'<tr><td><b>LCD (Liquid Crystal Display)</b></td><td>Thin, lightweight flat panel sandwiching liquid crystals between polarized glass lit by a backlight. Low power, zero geometric distortion.</td></tr>' +
+'<tr><td><b>LED (Light Emitting Diode)</b></td><td>Modern LCD panel illuminated by energy-efficient LED backlighting (edge-lit or full-array), offering brighter contrast and slimmer profiles.</td></tr>' +
+'<tr><td><b>OLED (Organic LED)</b></td><td>Self-emissive organic pixels requiring <b>no backlight</b>—each pixel turns off completely for true infinite black contrast, ultra-fast response, and flexible/curved screens.</td></tr>' +
+'</table></div>' +
 
-'<h2>2. Flowcharts: Standard Symbols, Types, When to Use &amp; Limitations</h2>' +
-'<p>A <b>Flowchart</b> is a diagrammatic representation of an algorithm using standardized geometric symbols connected by directional flowlines (arrows).</p>' +
+'<h2>2. Printers: Impact Printers vs. Non-Impact Printers</h2>' +
+'<p>Printers produce permanent <b>hardcopy output</b> on paper, classified strictly by whether a physical print head strikes an ink ribbon against the paper:</p>' +
 
 '<figure class="diag">' +
-'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="16" y="18" width="135" height="90" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
-'<rect x="38" y="34" width="90" height="32" rx="16" fill="#2f8d46"/>' +
-'<text x="83" y="54" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">START / STOP</text>' +
-'<text x="83" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Terminal (Oval)</text>' +
-'<rect x="162" y="18" width="135" height="90" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
-'<polygon points="192,34 282,34 268,66 178,66" fill="#2f8d46"/>' +
-'<text x="230" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">READ / PRINT</text>' +
-'<text x="230" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Input/Output</text>' +
-'<rect x="308" y="18" width="135" height="90" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
-'<rect x="328" y="34" width="95" height="32" fill="#2f8d46"/>' +
-'<text x="375" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">X = A + B</text>' +
-'<text x="375" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Process (Rect)</text>' +
-'<rect x="454" y="18" width="135" height="90" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.8"/>' +
-'<polygon points="521,28 566,50 521,72 476,50" fill="#d9822b"/>' +
-'<text x="521" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">A &gt; B?</text>' +
-'<text x="521" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#b36b00">Decision (Diamond)</text>' +
-'<rect x="600" y="18" width="134" height="90" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
-'<circle cx="645" cy="50" r="14" fill="#c0392b"/><text x="645" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">A</text>' +
-'<line x1="670" y1="50" x2="712" y2="50" stroke="#c0392b" stroke-width="2.5"/><polygon points="712,45 720,50 712,55" fill="#c0392b"/>' +
-'<text x="667" y="86" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">Connector &amp; Flow</text>' +
-'<rect x="16" y="122" width="718" height="86" rx="6" fill="#fff" stroke="#ddd"/>' +
-'<text x="375" y="144" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">Four Standard Types of Flowcharts</text>' +
-'<text x="375" y="166" text-anchor="middle" font-size="10" fill="#222"><b>1. Program Flowchart:</b> Detailed step-by-step logic of a single program &nbsp;|&nbsp; <b>2. System Flowchart:</b> High-level hardware/file data flow</text>' +
-'<text x="375" y="186" text-anchor="middle" font-size="10" fill="#222"><b>3. Document Flowchart:</b> Tracks physical/digital forms across departments &nbsp;|&nbsp; <b>4. Process Flowchart:</b> Maps business/industrial workflow</text>' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="340" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="188" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">1. Impact Printers (Physical Strike)</text>' +
+'<text x="188" y="68" text-anchor="middle" font-size="10" fill="#222">Hammer/pins physically strike inked ribbon onto paper</text>' +
+'<text x="188" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Dot Matrix Printer (DMP): 9 or 24 pins form characters</text>' +
+'<text x="188" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Daisy Wheel Printer: Spinning petal wheel (letter-quality)</text>' +
+'<text x="188" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Line Printers (Drum / Chain): Prints whole line at once</text>' +
+'<text x="188" y="166" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Noisy &bull; Low DPI &bull; Prints Carbon Multi-Part Copies!</text>' +
+'<rect x="392" y="20" width="340" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="562" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">2. Non-Impact Printers (No Contact)</text>' +
+'<text x="562" y="68" text-anchor="middle" font-size="10" fill="#222">Forms image via ink spray, laser electrostatics, or heat</text>' +
+'<text x="562" y="94" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Inkjet Printer: Sprays microscopic CMYK liquid droplets</text>' +
+'<text x="562" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Laser Printer: Laser drum + dry toner fused by heat</text>' +
+'<text x="562" y="130" text-anchor="middle" font-size="10" font-weight="bold" fill="#111">&bull; Thermal Printer: Heats chemically treated receipt paper</text>' +
+'<text x="562" y="166" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Whisper Quiet &bull; Fast PPM &bull; High 600–2400 DPI</text>' +
 '</svg>' +
-'<figcaption>Figure 2.3: Standard ANSI/ISO Flowchart Symbols (Terminal, I/O Parallelogram, Process Rectangle, Decision Diamond, Connector) &amp; Flowchart Types.</figcaption>' +
+'<figcaption>Figure 2.3: Classification of Computer Printers into Impact Printers (Dot Matrix, Daisy Wheel, Drum/Chain) and Non-Impact Printers (Inkjet, Laser, Thermal).</figcaption>' +
 '</figure>' +
 
-'<ul>' +
-'<li><b>When to Use Flowcharts:</b> Best for visualizing branching logic in small-to-medium algorithms (under 25–30 steps), teaching beginners, and communicating workflows to non-technical stakeholders.</li>' +
-'</ul>' +
 pc(
-  ['<b>Visual clarity:</b> Shapes and arrows reveal loops and conditional branches at a single glance.',
-   '<b>Effective communication &amp; documentation:</b> Bridges the gap between clients, analysts, and programmers.'],
-  ['<b>Time-consuming to draw &amp; modify:</b> Inserting one new decision box mid-chart forces redrawing all downstream symbols and arrows.',
-   '<b>Unmanageable on complex enterprise programs:</b> Multi-thousand-line systems produce sprawling "spaghetti" diagrams across dozens of pages.']
-) +
-
-'<h2>3. Pseudocode: Writing Structured English Logic</h2>' +
-'<p><b>Pseudocode</b> ("false code") expresses program logic using structured English keywords (<code>BEGIN, READ, IF...THEN...ELSE...ENDIF, WHILE...ENDWHILE, PRINT, END</code>) indented like real code without worrying about strict language punctuation (semicolons or braces). It is much faster to write and modify than a flowchart.</p>' +
-c('ALGORITHM & PSEUDOCODE: Find Largest of Three Numbers (A, B, C)\n\n' +
-  'BEGIN\n' +
-  '  PRINT "Enter three numbers A, B, C:"\n' +
-  '  READ A, B, C\n' +
-  '  IF (A >= B) AND (A >= C) THEN\n' +
-  '    MAX = A\n' +
-  '  ELSE IF (B >= A) AND (B >= C) THEN\n' +
-  '    MAX = B\n' +
-  '  ELSE\n' +
-  '    MAX = C\n' +
-  '  ENDIF\n' +
-  '  PRINT "Largest number is ", MAX\n' +
-  'END',
-  'Notice how Pseudocode uses uppercase control keywords (IF/THEN/ELSE/ENDIF) and indentation—ready to translate directly into C, Java, or Python!',
-  'Standard Pseudocode Example')
+  ['<b>Impact Printers (Dot Matrix):</b> Ultra-low running cost per page and the <b>only technology capable of printing multi-part carbon copies</b> simultaneously (used in banks, railway counters, and warehouses).',
+   '<b>Non-Impact Printers (Laser &amp; Inkjet):</b> Whisper-quiet operation, razor-sharp 600–2400 DPI text/photos, and high page-per-minute (PPM) throughput.'],
+  ['<b>Impact Printers:</b> Loud mechanical noise, slow speed, and poor graphics resolution.',
+   '<b>Non-Impact Printers:</b> Cannot print carbon copies; Inkjet liquid cartridges dry out if unused and cost more per page, while Laser printers have higher upfront hardware cost.']
+)
 );
 
-/* TOPIC 4: CODING, DOCUMENTING & TESTING A PROGRAM (COMMENTS & TYPES OF ERRORS) */
-add('Unit II','4. Coding, Documenting & Testing a Program (Comments & Types of Errors)',
-'<h2>1. Program Documentation &amp; Comment Lines</h2>' +
-'<p><b>Documentation</b> explains how a program works both internally (inside source code) and externally (User Manuals &amp; Technical Manuals). <b>Comment Lines</b> are non-executable explanatory notes written by programmers inside source code that are completely ignored by the Compiler or Interpreter:</p>' +
+/* TOPIC 4: PLOTTERS (TYPES) & AUDIO OUTPUT (SOUND CARDS & SPEAKERS) */
+add('Unit II','4. Plotters (Drum & Flatbed) & Audio Output (Sound Cards & Speakers)',
+'<h2>1. Plotters &amp; Types of Plotters (Large-Format Vector Output)</h2>' +
+'<p>A <b>Plotter</b> is a specialized hardcopy vector output device engineered to draw crisp, continuous, large-scale engineering blueprints, architectural floor plans, CAD/CAM schematics, and geographic contour maps on oversized paper sheets (A1, A0, or continuous rolls) using precision pens or inkjet heads:</p>' +
 '<div class="tw"><table>' +
-'<tr><th>Language</th><th>Single-Line Comment Syntax</th><th>Multi-Line / Block Comment Syntax</th></tr>' +
-'<tr><td><b>C / C++ / Java / JS</b></td><td><code>// Calculates net salary after tax</code></td><td><code>/* Multi-line header explaining<br>   author, date, and module purpose */</code></td></tr>' +
-'<tr><td><b>Python</b></td><td><code># Read student marks from input</code></td><td><code>\'\'\' Triple-quoted docstring<br>    documenting function behavior \'\'\'</code></td></tr>' +
+'<tr><th>Plotter Type</th><th>Mechanical Design &amp; Movement</th><th>Typical Use &amp; Footprint</th></tr>' +
+'<tr><td><b>1. Drum Plotter (Roller Plotter)</b></td><td>Paper is wrapped around a rotating cylindrical <b>drum</b> that moves the paper back and forth (Y-axis) while the pen carriage slides laterally across a horizontal bar (X-axis).</td><td>Continuous-length maps, seismographs, long engineering banners; compact floor footprint.</td></tr>' +
+'<tr><td><b>2. Flatbed Plotter</b></td><td>Paper is clamped stationary on a large flat horizontal table while a motorized gantry moves the pen/cutter head along <b>both X and Y axes</b>.</td><td>Rigid poster boards, vinyl sign cutting, precision PCB/architectural sheets; requires large floor space.</td></tr>' +
 '</table></div>' +
 
-'<h2>2. Testing, Debugging &amp; Three Types of Programming Errors</h2>' +
-'<p><b>Testing</b> is the process of executing a program with sample inputs (including normal, boundary, and invalid test cases) to uncover defects, whereas <b>Debugging</b> is locating and fixing the root cause of those errors. Programming errors fall into three distinct categories:</p>' +
-
-'<div class="tw"><table>' +
-'<tr><th>Error Type</th><th>When Detected</th><th>Cause &amp; Concrete Example</th></tr>' +
-'<tr><td><b>1. Syntax Error<br>(Compile-Time Error)</b></td><td>During <b>Compilation / Parsing</b> (before execution starts)</td><td>Violating grammatical rules of the programming language—e.g., missing semicolon <code>printf("Hi")</code>, misspelled keyword <code>whlie</code>, or unmatched parentheses. Easiest to fix because the compiler pinpoints the exact line.</td></tr>' +
-'<tr><td><b>2. Runtime Error<br>(Execution Error)</b></td><td>During <b>Program Execution</b> (crashes mid-run)</td><td>Legal syntax that asks the CPU/OS to perform an impossible operation at runtime—e.g., <b>Division by Zero (<code>x / 0</code>)</b>, array index out of bounds, or opening a non-existent file.</td></tr>' +
-'<tr><td><b>3. Logical Error<br>(Semantic Error)</b></td><td><b>Never flagged by compiler or OS!</b> Discovered only by verifying output</td><td>Program compiles and runs cleanly without crashing, but produces the <b>wrong answer</b> due to flawed human algorithm—e.g., writing <code>avg = a + b / 2</code> instead of <code>(a + b) / 2</code>, or using <code>&lt;</code> instead of <code>&gt;</code>. <b>Hardest error to detect!</b></td></tr>' +
-'</table></div>' +
+'<h2>2. Audio Output Subsystem: Sound Cards &amp; Speakers</h2>' +
+'<ul>' +
+'<li><b>Sound Card (Audio Interface):</b> An expansion card or motherboard audio codec chip containing two essential converters: (1) <b>ADC (Analog-to-Digital Converter)</b> to digitize microphone input, and (2) <b>DAC (Digital-to-Analog Converter)</b> to convert digital PCM audio bytes from RAM into continuous analog electrical voltage waveforms, alongside a DSP/synthesizer for MIDI playback.</li>' +
+'<li><b>Speakers &amp; Headphones:</b> Electro-acoustic transducers that take the amplified analog electrical signal from the sound card and drive a voice coil attached to a diaphragm cone, vibrating the surrounding air to produce audible sound waves for voice narration, alerts, and multimedia playback.</li>' +
+'</ul>' +
 
 pc(
-  ['<b>Self-documenting maintainable code:</b> Clear comments and variable names cut future debugging time by over 50%.',
-   '<b>Systematic boundary testing:</b> Testing zero, negative, and maximum inputs catches runtime crashes before deployment.'],
-  ['<b>Outdated misleading comments:</b> Updating code without updating its comments confuses future developers.',
-   '<b>Silent logical bugs:</b> A program with zero syntax or runtime errors can still corrupt financial or medical results if edge-case logic is not tested thoroughly.']
+  ['<b>Plotters:</b> Unmatched geometric line precision across giant A0 blueprints where standard A4/A3 printers cannot print.',
+   '<b>Sound Cards &amp; Speakers:</b> Enable rich multimedia narration, accessibility screen-readers for blind users, and real-time audio alerts.'],
+  ['<b>Plotters:</b> Expensive hardware, bulky size, and slow mechanical pen plotting compared to standard office laser printers.',
+   '<b>Speakers:</b> Public loudspeaker audio can disturb shared offices/libraries unless headphones or mute controls are provided.']
 )
 );
 
 /* ---------- UI ---------- */
 const side=document.getElementById('side'),main=document.getElementById('main');
-let html='<h3>Unit II (PDC, Flowcharts & Errors)</h3>';
+let html='<h3>Unit II (Basic Computer Org.)</h3>';
 T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
 side.innerHTML=html;
 function show(){
   let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
   if(!(i>=0&&i<T.length))i=0;
   const t=T[i];
-  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Evaluators, Pros &amp; Cons</div>'+t.h+
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Comparison Tables, Pros &amp; Cons</div>'+t.h+
   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
   side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Computer Fundamentals Tutorial';
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Fundamentals of IT Tutorial';
 }
 main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
 document.getElementById('menu').onclick=()=>side.classList.toggle('open');
